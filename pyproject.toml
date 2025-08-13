@@ -1,0 +1,57 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "who-is-on-my-lan"
+version = "1.0.0"
+description = "Lightweight CLI tool for scanning local networks - shows devices, IPs, vendors and services"
+authors = [{name = "Mika", email = "mika@example.com"}]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["network", "lan", "scanner", "cli", "arp", "devices"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Networking",
+    "Topic :: System :: Systems Administration",
+]
+
+dependencies = [
+    "rich>=13.0.0",      # Beautiful tables and console output
+    "scapy>=2.5.0",      # ARP scanning and low-level networking
+    "psutil>=5.9.0",     # Interface detection and system info
+]
+
+[project.optional-dependencies]
+dev = [
+    "black",
+    "isort",
+    "flake8",
+]
+
+[project.scripts]
+woln = "woln.cli:main"
+
+[project.urls]
+Homepage = "https://chill-zone.xyz"
+Repository = "https://github.com/EinsPommes/who-is-on-my-lan"
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["woln"]
+
+[tool.black]
+line-length = 88
+target-version = ['py310']
+
+[tool.isort]
+profile = "black"
